@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة المؤسسة الصحية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root{
+    --bg1:#0f172a;
+    --bg2:#1e293b;
+    --card:#111827;
+    --text:#e2e8f0;
+    --blue:#38bdf8;
+    --green:#22c55e;
+    --purple:#a855f7;
+    --orange:#f59e0b;
+    --red:#ef4444;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo';
+}
+
+body{
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:var(--text);
+    min-height:100vh;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+header h1{
+    font-size:2.5rem;
+    color:var(--blue);
+}
+
+header p{
+    color:#94a3b8;
+    margin-top:10px;
+}
+
+/* GRID */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+    padding-bottom:50px;
+}
+
+/* CARD */
+.card{
+    background:rgba(17,24,39,0.8);
+    backdrop-filter:blur(10px);
+    padding:30px 20px;
+    border-radius:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.05);
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* ICON */
+.card i{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+/* COLORS */
+.ordre i{color:var(--blue);}
+.rh i{color:var(--green);}
+.reseau i{color:var(--purple);}
+.securite i{color:var(--red);}
+.support i{color:var(--orange);}
+
+/* TITLE */
+.card h2{
+    font-size:1.3rem;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(5px);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-box{
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:400px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:15px 0;
+    border-radius:10px;
+    border:none;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:var(--blue);
+    border:none;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.close{
+    margin-top:10px;
+    display:inline-block;
+    color:#94a3b8;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏥 بوابة المؤسسة الصحية</h1>
+    <p>نظام إدارة متكامل للمكاتب الإدارية</p>
+</header>
+
+<div class="container">
+
+<div class="card ordre" onclick="openModal('ordre')">
+    <i class="fas fa-folder-open"></i>
+    <h2>مكتب الضبط</h2>
+</div>
+
+<div class="card rh" onclick="openModal('rh')">
+    <i class="fas fa-users"></i>
+    <h2>الموارد البشرية</h2>
+</div>
+
+<div class="card reseau" onclick="openModal('reseau')">
+    <i class="fas fa-network-wired"></i>
+    <h2>إدارة الشبكة</h2>
+</div>
+
+<div class="card securite" onclick="openModal('securite')">
+    <i class="fas fa-shield-alt"></i>
+    <h2>الأمن والسلامة</h2>
+</div>
+
+<div class="card support" onclick="openModal('support')">
+    <i class="fas fa-headset"></i>
+    <h2>الدعم الفني</h2>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h3>🔐 إدخال كلمة المرور</h3>
+        <input type="password" id="pass" placeholder="كلمة المرور">
+        <button onclick="check()">دخول</button>
+        <div class="close" onclick="closeModal()">إلغاء</div>
+    </div>
+</div>
+
+<script>
+let current="";
+
+const data={
+    ordre:{pass:"1234",url:"bureau_ordre.html"},
+    rh:{pass:"5678",url:"bureau_rh.html"},
+    reseau:{pass:"9012",url:"bureau_reseau.html"},
+    securite:{pass:"3456",url:"bureau_securite.html"},
+    support:{pass:"7890",url:"support.html"}
+};
+
+function openModal(x){
+    current=x;
+    document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+function check(){
+    let p=document.getElementById("pass").value;
+
+    if(p===data[current].pass){
+        window.location.href=data[current].url;
+    }else{
+        alert("❌ كلمة المرور غير صحيحة");
+    }
+}
+</script>
+
+</body>
+</html>
